@@ -106,3 +106,8 @@ public class PingController {
     }
 }
 ```
+
+How to check?
+```curl
+curl -i -X POST -H "Content-Type: application/json;charset=UTF-8" -d '{"test":"12345"}' 'http://192.168.1.1:8080/ping'
+```
