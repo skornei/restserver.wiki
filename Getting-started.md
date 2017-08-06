@@ -12,6 +12,53 @@ Modify your build.gradle to include:
 
 ## Configuring Your Project
 
+Create entity
+```java
+public class TestEntity {
+
+    private String test;
+
+    public TestEntity() {
+
+    }
+
+    public TestEntity(String test) {
+        this.test = test;
+    }
+
+    public String getTest() {
+        return test;
+    }
+}
+```
+
+Create converter (example JeckSon)
+
+```java
+public class JsonConverter implements BaseConverter {
+
+    private ObjectMapper mapper = new ObjectMapper();
+
+    @Override
+    public byte[] writeValueAsBytes(Object value) {
+        try {
+            return mapper.writeValueAsBytes(value);
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public <T> T writeValue(byte[] src, Class<T> valueType) {
+        try {
+            return mapper.readValue(src, valueType);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+}
+```
+
 Init module in you class.
 
 ```java
@@ -36,7 +83,13 @@ public class PingController {
 
     @GET
     public void ping() {
-        ...
+        System.out.println("work!");        
+    }
+
+    @POST
+    @Produces(ResponseType.APPLICATION_JSON)
+    public TestEntity test(RequestInfo request, ResponseInfo response, TestEntity testEntity) {
+        return new TestEntity(testEntity.getTest() + ":test");
     }
 
     private static String getStackTrace(Throwable throwable) {
