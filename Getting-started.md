@@ -104,11 +104,7 @@ public class Server extends BaseRestServer {
 Init module in you class.
 
 ```java
-private Server server;
-
-...
-
-server = new Server();
+private Server server = new Server();
 
 ...
 
