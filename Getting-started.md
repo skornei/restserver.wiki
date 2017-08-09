@@ -59,20 +59,28 @@ public class JsonConverter implements BaseConverter {
 }
 ```
 
+Create server class
+
+```java
+@RestServer( port = 8080,
+             converter = JsonConverter.class,
+             controllers = {PingController.class} )
+public class Server extends BaseRestServer {
+}
+```
+
 Init module in you class.
 
 ```java
-private RestServer restServer;
+private Server server;
 
 ...
 
-restServer = new RestServer(8080);
-restServer.addController(PingController.class);
-restServer.setConverter(new JsonConverter());
+server = new Server();
 
 ...
 
-restServer.start(); or restServer.stop();
+server.start(); or server.stop();
 ```
 
 Create classes for controllers. Don’t worry though, this part is easy.
