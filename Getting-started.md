@@ -59,30 +59,6 @@ public class JsonConverter implements BaseConverter {
 }
 ```
 
-Create server class
-
-```java
-@RestServer( port = 8080,
-             converter = JsonConverter.class,
-             controllers = {PingController.class} )
-public class Server extends BaseRestServer {
-}
-```
-
-Init module in you class.
-
-```java
-private Server server;
-
-...
-
-server = new Server();
-
-...
-
-server.start(); or server.stop();
-```
-
 Create classes for controllers. Don’t worry though, this part is easy.
 
 ```java
@@ -113,6 +89,30 @@ public class PingController {
         response.setBody(throwableStr.getBytes());
     }
 }
+```
+
+Create server class
+
+```java
+@RestServer( port = 8080,
+             converter = JsonConverter.class,
+             controllers = {PingController.class} )
+public class Server extends BaseRestServer {
+}
+```
+
+Init module in you class.
+
+```java
+private Server server;
+
+...
+
+server = new Server();
+
+...
+
+server.start(); or server.stop();
 ```
 
 How to check?
