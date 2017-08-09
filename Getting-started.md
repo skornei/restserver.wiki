@@ -8,7 +8,7 @@ Modify your build.gradle to include:
         maven { url "https://jitpack.io" }
     }
 
-    compile 'com.github.skornei:restserver:1.0.0+'
+    compile 'com.github.skornei:restserver:1.0.1+'
 
 ## Configuring Your Project
 
