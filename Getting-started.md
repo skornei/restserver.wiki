@@ -94,10 +94,10 @@ public class PingController {
 Create server class
 
 ```java
-@RestServer( port = Server.PORT,
+@RestServer( port = MainServer.PORT,
              converter = JsonConverter.class,
              controllers = {PingController.class} )
-public class Server extends BaseRestServer {
+public class MainServer extends BaseRestServer {
     public static final int PORT = 8080;
 }
 ```
@@ -105,11 +105,11 @@ public class Server extends BaseRestServer {
 Init module in you class.
 
 ```java
-private Server server = new Server();
+private MainServer mainServer = new MainServer();
 
 ...
 
-server.start(); or server.stop();
+mainServer.start(); or mainServer.stop();
 ```
 
 How to check?
