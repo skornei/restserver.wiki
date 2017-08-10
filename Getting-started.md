@@ -94,10 +94,11 @@ public class PingController {
 Create server class
 
 ```java
-@RestServer( port = 8080,
+@RestServer( port = Server.PORT,
              converter = JsonConverter.class,
              controllers = {PingController.class} )
 public class Server extends BaseRestServer {
+    public static final int PORT = 8080;
 }
 ```
 
