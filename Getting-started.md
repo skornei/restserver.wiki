@@ -15,7 +15,16 @@ Modify your build.gradle to include:
 In you application class
 
 ```java
-    RestServerManager.initialize(this);
+public class YouApplication extends Application {
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+
+        RestServerManager.initialize(this);
+    }
+}
+
 ```
 
 Create entity
