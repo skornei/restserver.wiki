@@ -8,9 +8,15 @@ Modify your build.gradle to include:
         maven { url "https://jitpack.io" }
     }
 
-    compile 'com.github.skornei:restserver:1.0.2+'
+    compile 'com.github.skornei:restserver:1.0.3+'
 
 ## Configuring Your Project
+
+In you application class
+
+```java
+    RestServerManager.initialize(this);
+```
 
 Create entity
 ```java
@@ -72,7 +78,7 @@ public class PingController {
 
     @POST
     @Produces(ResponseType.APPLICATION_JSON)
-    public TestEntity test(RequestInfo request, ResponseInfo response, TestEntity testEntity) {
+    public TestEntity test(Context context, RequestInfo request, ResponseInfo response, TestEntity testEntity) {
         return new TestEntity(testEntity.getTest() + ":test");
     }
 
