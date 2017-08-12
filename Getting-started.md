@@ -8,7 +8,7 @@ Modify your build.gradle to include:
         maven { url "https://jitpack.io" }
     }
 
-    compile 'com.github.skornei:restserver:1.0.3+'
+    compile 'com.github.skornei:restserver:1.0.4+'
 
 ## Configuring Your Project
 
@@ -74,6 +74,17 @@ public class JsonConverter implements BaseConverter {
 }
 ```
 
+Create authentication class
+
+```java
+public class Authentication implements BaseAuthentication {
+    @Override
+    public boolean authentication(RequestInfo requestInfo) {
+        return true;
+    }
+}
+```
+
 Create classes for controllers. Don’t worry though, this part is easy.
 
 ```java
@@ -81,12 +92,14 @@ Create classes for controllers. Don’t worry though, this part is easy.
 public class PingController {
 
     @GET
+    @RequiresAuthentication
     public void ping() {
         System.out.println("work!");        
     }
 
     @POST
-    @Produces(ResponseType.APPLICATION_JSON)
+    @Produces(ContentType.APPLICATION_JSON)
+    @Accept(ContentType.APPLICATION_JSON)
     public TestEntity test(Context context, RequestInfo request, ResponseInfo response, TestEntity testEntity) {
         return new TestEntity(testEntity.getTest() + ":test");
     }
@@ -98,7 +111,7 @@ public class PingController {
     }
 
     @ExceptionHandler
-    @Produces(ResponseType.TEXT_PLAIN)
+    @Produces(ContentType.TEXT_PLAIN)
     public void handleThrowable(Throwable throwable, ResponseInfo response) {
         String throwableStr = getStackTrace(throwable);
         response.setBody(throwableStr.getBytes());
@@ -110,7 +123,8 @@ Create server class
 
 ```java
 @RestServer( port = MainServer.PORT,
-             converter = JsonConverter.class,
+             converter = JsonConverter.class, //Optional
+             authentication = Authentication.class, //Optional
              controllers = {PingController.class} )
 public class MainServer extends BaseRestServer {
     public static final int PORT = 8080;
